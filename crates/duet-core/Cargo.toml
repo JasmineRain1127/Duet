@@ -1,0 +1,27 @@
+[package]
+name = "duet-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+rusqlite.workspace = true
+dirs.workspace = true
+toml_edit.workspace = true
+sha2.workspace = true
+tempfile = "3.10"
+memchr = "2"
+zstd = { version = "0.13", default-features = false }
+jieba-rs = "0.8"
+url = "2.5"
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+rusqlite = { workspace = true, features = ["bundled"] }
